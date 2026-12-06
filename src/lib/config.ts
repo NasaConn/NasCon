@@ -68,11 +68,15 @@ export type VisibilityOption = (typeof VISIBILITY_OPTIONS)[number]["value"];
 
 /** Report reason options */
 export const REPORT_REASONS = [
-  { value: "inappropriate", label: "Inappropriate content" },
-  { value: "harassment", label: "Harassment or bullying" },
-  { value: "fake", label: "Fake or impersonation" },
-  { value: "spam", label: "Spam" },
-  { value: "other", label: "Other" },
+  { value: "fake_profile",   label: "Fake profile" },
+  { value: "impersonation",  label: "Impersonation" },
+  { value: "harassment",     label: "Harassment or bullying" },
+  { value: "inappropriate",  label: "Inappropriate content" },
+  { value: "spam",           label: "Spam" },
+  { value: "scam",           label: "Scam or fraud" },
+  { value: "threats",        label: "Threats or violence" },
+  { value: "underage",       label: "Underage user" },
+  { value: "other",          label: "Other" },
 ] as const;
 
 export type ReportReason = (typeof REPORT_REASONS)[number]["value"];
