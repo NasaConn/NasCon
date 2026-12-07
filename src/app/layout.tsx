@@ -31,7 +31,9 @@ const geistMono = Geist_Mono({
 // ─── Metadata ─────────────────────────────────────────────────────────────────
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: process.env["NEXT_PUBLIC_APP_URL"]
+    ? new URL(process.env["NEXT_PUBLIC_APP_URL"])
+    : undefined,
   title: {
     default: `${siteConfig.name} – ${siteConfig.tagline}`,
     template: `%s | ${siteConfig.name}`,
