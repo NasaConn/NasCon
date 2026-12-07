@@ -51,7 +51,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <div className="flex min-h-svh flex-col bg-[var(--bg-page)]">
       {/* ── Top nav ───────────────────────────────────────────────────── */}
-      <header className="sticky top-0 z-[var(--z-raised)] border-b border-[var(--border)] bg-[var(--bg-elevated)]/80 backdrop-blur-sm">
+      <header className="sticky top-0 z-[var(--z-raised)] border-b border-[var(--border)] bg-[var(--bg-elevated)]/90 backdrop-blur-md wood-texture-card">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
           <Link
             href="/discover"
@@ -128,7 +128,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </div>
       </nav>
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 pb-24 sm:pb-6">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 pb-24 sm:pb-6 page-enter">
         {children}
       </main>
     </div>

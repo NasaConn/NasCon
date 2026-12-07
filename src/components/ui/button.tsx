@@ -16,7 +16,7 @@ const base =
 const variants = {
   primary:
     "bg-[var(--brand)] text-white hover:bg-[var(--brand-hover)] " +
-    "shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-glow-coral)]",
+    "shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-glow-caramel)]",
   secondary:
     "bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border)] " +
     "hover:bg-[var(--bg-card)] hover:border-[var(--border-strong)]",
@@ -30,7 +30,7 @@ const variants = {
     "hover:bg-[var(--brand-muted)]",
   accent:
     "bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] " +
-    "hover:shadow-[var(--shadow-glow-violet)]",
+    "hover:shadow-[var(--shadow-glow-amber)]",
 } as const;
 
 const sizes = {

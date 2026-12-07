@@ -47,7 +47,7 @@ export const DialogContent = React.forwardRef<
         "fixed left-1/2 top-1/2 z-[var(--z-modal)] w-full max-w-lg -translate-x-1/2 -translate-y-1/2",
         "bg-[var(--bg-elevated)] border border-[var(--border)] rounded-[var(--radius-2xl)]",
         "shadow-[var(--shadow-xl)] p-6",
-        "data-[state=open]:animate-scale-in",
+        "data-[state=open]:animate-modal-in",
         "focus:outline-none",
         className,
       )}

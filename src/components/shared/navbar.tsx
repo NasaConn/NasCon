@@ -4,15 +4,59 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
-import { siteConfig } from "@/lib/config";
 
 const NAV_LINKS = [
   { label: "How it works", href: "#how-it-works" },
-  { label: "Connections", href: "#connections" },
-  { label: "Verification", href: "#verification" },
+  { label: "Connections",  href: "#connections" },
   { label: "Institutions", href: "#institutions" },
-  { label: "FAQ", href: "#faq" },
+  { label: "FAQ",          href: "#faq" },
 ] as const;
+
+/* ── Glass-bubble NasCon logo for the navbar ─────────────────────────────── */
+function NasConLogo({ size = 36 }: { size?: number }) {
+  return (
+    <svg
+      width={size * 3.2}
+      height={size}
+      viewBox="0 0 128 40"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id="nb-fill" cx="30%" cy="25%" r="70%">
+          <stop offset="0%" stopColor="rgba(255,255,255,0.22)" />
+          <stop offset="100%" stopColor="rgba(196,127,42,0.06)" />
+        </radialGradient>
+        <filter id="nb-glow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="1.2" result="blur" />
+          <feComposite in="SourceGraphic" in2="blur" operator="over" />
+        </filter>
+      </defs>
+
+      {/* Logo icon bubble */}
+      <rect x="0" y="2" width="36" height="36" rx="10" ry="10"
+        fill="url(#nb-fill)"
+        stroke="rgba(196,127,42,0.5)" strokeWidth="1" />
+      <ellipse cx="10" cy="8" rx="7" ry="3" fill="rgba(255,255,255,0.18)" />
+      {/* N inside the icon */}
+      <text x="18" y="27" textAnchor="middle"
+        fontFamily="'Playfair Display', Georgia, serif"
+        fontWeight="700" fontSize="20" fill="#c4a06a"
+        filter="url(#nb-glow)">N</text>
+
+      {/* Wordmark */}
+      <text x="44" y="27"
+        fontFamily="'Playfair Display', Georgia, serif"
+        fontWeight="600" fontSize="18"
+        fill="rgba(196,127,42,0.9)"
+        filter="url(#nb-glow)"
+        style={{ letterSpacing: "0.01em" }}
+      >
+        NasCon
+      </text>
+    </svg>
+  );
+}
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -24,16 +68,12 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  /* Close menu on resize to desktop */
   useEffect(() => {
-    const onResize = () => {
-      if (window.innerWidth >= 768) setMenuOpen(false);
-    };
+    const onResize = () => { if (window.innerWidth >= 768) setMenuOpen(false); };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  /* Prevent body scroll when menu open */
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
@@ -44,7 +84,7 @@ export function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-[var(--z-modal)] transition-all duration-300",
         scrolled
-          ? "border-b border-[var(--border)] bg-[var(--bg-page)]/95 backdrop-blur-md shadow-[var(--shadow-sm)]"
+          ? "border-b border-[var(--border)] bg-[var(--bg-page)]/95 backdrop-blur-md shadow-[var(--shadow-sm)] wood-texture-card"
           : "bg-transparent",
       )}
     >
@@ -52,16 +92,10 @@ export function Navbar() {
         {/* Logo */}
         <Link
           href="/"
-          className="flex items-center gap-2 text-xl font-bold tracking-tight text-[var(--brand)] hover:text-[var(--brand-hover)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--brand)] rounded-sm"
-          aria-label={`${siteConfig.name} home`}
+          className="flex items-center hover:opacity-80 transition-opacity focus-visible:outline-2 focus-visible:outline-[var(--brand)] rounded-sm"
+          aria-label="NasCon home"
         >
-          <span
-            className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-lg)] bg-[var(--brand)] text-sm font-black text-white"
-            aria-hidden="true"
-          >
-            N
-          </span>
-          {siteConfig.name}
+          <NasConLogo size={36} />
         </Link>
 
         {/* Desktop nav */}

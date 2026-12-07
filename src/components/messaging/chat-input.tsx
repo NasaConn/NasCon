@@ -97,7 +97,7 @@ export function ChatInput({
 
       <div
         className={cn(
-          "flex items-end gap-2 rounded-[var(--radius-2xl)] border bg-[var(--bg-input)] px-3 py-2 transition-colors",
+          "flex items-end gap-2 rounded-[var(--radius-2xl)] border bg-[var(--bg-input)] px-3 py-2 transition-colors wood-texture-card",
           disabled
             ? "opacity-50 border-[var(--border)]"
             : "border-[var(--border)] focus-within:border-[var(--border-focus)] focus-within:ring-2 focus-within:ring-[var(--brand)]/20",

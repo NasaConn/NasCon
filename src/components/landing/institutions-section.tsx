@@ -1,20 +1,43 @@
-import { Building2, MapPin, Clock } from "lucide-react";
-import { siteConfig } from "@/lib/config";
+import { Building2, MapPin } from "lucide-react";
 
-/* Only confirmed, real institution shown — no fabricated partnerships */
-const LIVE_INSTITUTIONS = [
+const ALL_INSTITUTIONS = [
   {
-    name: siteConfig.defaultInstitution.name,
-    shortName: siteConfig.defaultInstitution.shortName,
-    city: siteConfig.defaultInstitution.city,
-    state: siteConfig.defaultInstitution.state,
+    name: "Isa Mustapha Agwai Polytechnic",
+    shortName: "IMAP",
+    city: "Lafia",
     type: "Polytechnic",
-    status: "live" as const,
+  },
+  {
+    name: "Federal University of Lafia",
+    shortName: "FULAFIA",
+    city: "Lafia",
+    type: "University",
+  },
+  {
+    name: "Nasarawa State University",
+    shortName: "NSUK",
+    city: "Keffi",
+    type: "University",
+  },
+  {
+    name: "College of Agriculture Lafia",
+    shortName: "COA",
+    city: "Lafia",
+    type: "College",
+  },
+  {
+    name: "College of Health Sciences and Technology",
+    shortName: "COHST",
+    city: "Lafia",
+    type: "College",
+  },
+  {
+    name: "College of Nursing Sciences",
+    shortName: "CONS",
+    city: "Lafia",
+    type: "College",
   },
 ] as const;
-
-/* Coming-soon slots — deliberately anonymised, no fake institution names */
-const COMING_SOON_COUNT = 3;
 
 export function InstitutionsSection() {
   return (
@@ -31,25 +54,23 @@ export function InstitutionsSection() {
           </p>
           <h2
             id="institutions-heading"
-            className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
+            className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl display-heading"
           >
-            Starting in Lafia,{" "}
-            <span className="text-[var(--brand)]">expanding statewide</span>
+            Six institutions,{" "}
+            <span className="text-[var(--brand)]">all live now</span>
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)]">
-            NasCon launches at one institution and grows institution by institution
-            across Nasarawa State. Each institution is onboarded carefully to
-            ensure a quality, safe experience for its student community.
+          <p className="mt-4 text-base leading-relaxed text-[var(--color-ivory-200)]">
+            Students across Lafia and Keffi can sign up and start connecting today.
+            More Nasarawa State institutions will be added as the platform grows.
           </p>
         </div>
 
-        {/* Grid — live institution + coming soon placeholders */}
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Live institution */}
-          {LIVE_INSTITUTIONS.map((inst) => (
+        {/* Grid — all institutions */}
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {ALL_INSTITUTIONS.map((inst) => (
             <div
               key={inst.shortName}
-              className="relative flex flex-col gap-4 rounded-[var(--radius-2xl)] border border-[var(--border-brand)] bg-[var(--bg-card)] p-6"
+              className="relative flex flex-col gap-4 rounded-[var(--radius-2xl)] border border-[var(--border-brand)] bg-[var(--bg-card)] p-6 wood-texture-card card-hover"
             >
               {/* Live badge */}
               <div className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[var(--color-success-muted)] border border-[rgba(74,222,128,0.2)] px-2.5 py-1 text-[10px] font-semibold text-[var(--color-success)]">
@@ -57,7 +78,7 @@ export function InstitutionsSection() {
                 Live
               </div>
 
-              {/* Logo placeholder */}
+              {/* Icon */}
               <div
                 className="flex h-14 w-14 items-center justify-center rounded-[var(--radius-xl)] bg-[var(--brand-muted)] border border-[var(--border-brand)]"
                 aria-hidden="true"
@@ -73,54 +94,30 @@ export function InstitutionsSection() {
                 <h3 className="text-sm font-semibold text-[var(--text-primary)] leading-snug">
                   {inst.name}
                 </h3>
-                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--text-muted)]">
+                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--color-ivory-300)]">
                   <span className="flex items-center gap-1">
                     <MapPin className="h-3 w-3" aria-hidden="true" />
-                    {inst.city}, {inst.state}
+                    {inst.city}, Nasarawa
                   </span>
                   <span>{inst.type}</span>
                 </div>
               </div>
             </div>
           ))}
-
-          {/* Coming soon placeholders */}
-          {Array.from({ length: COMING_SOON_COUNT }).map((_, i) => (
-            <div
-              key={i}
-              className="flex flex-col gap-4 rounded-[var(--radius-2xl)] border border-dashed border-[var(--border)] bg-[var(--bg-card)]/50 p-6"
-            >
-              {/* Logo placeholder */}
-              <div
-                className="flex h-14 w-14 items-center justify-center rounded-[var(--radius-xl)] bg-[var(--bg-elevated)] border border-[var(--border)]"
-                aria-hidden="true"
-              >
-                <Building2 className="h-7 w-7 text-[var(--text-muted)] opacity-30" />
-              </div>
-
-              <div>
-                <div className="mb-1 inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-elevated)] border border-[var(--border)] px-2.5 py-1 text-[10px] font-semibold text-[var(--text-muted)]">
-                  <Clock className="h-3 w-3" aria-hidden="true" />
-                  Coming soon
-                </div>
-                <p className="mt-2 text-sm text-[var(--text-muted)] opacity-50">
-                  Next Nasarawa State institution
-                </p>
-              </div>
-            </div>
-          ))}
         </div>
 
         {/* Footer note */}
-        <p className="mt-8 text-center text-xs text-[var(--text-muted)]">
-          Is your institution not listed?{" "}
+        <p className="mt-10 text-center text-sm text-[var(--color-ivory-300)]">
+          Not at one of these schools?{" "}
           <a
-            href={`mailto:${siteConfig.supportEmail}`}
+            href="https://wa.me/2349118031298"
+            target="_blank"
+            rel="noopener noreferrer"
             className="text-[var(--brand)] hover:underline"
           >
-            Contact us
+            Message us on WhatsApp
           </a>{" "}
-          to find out when your institution will be added.
+          and we&apos;ll let you know when your institution joins.
         </p>
       </div>
     </section>

@@ -73,9 +73,10 @@ function ProfileCardCompact({
     <article
       className={cn(
         "group relative overflow-hidden rounded-[var(--radius-2xl)]",
-        "bg-[var(--bg-card)] border border-[var(--border)]",
-        "transition-all duration-200 hover:border-[var(--border-strong)]",
-        "hover:shadow-[var(--shadow-lg)] hover:-translate-y-0.5",
+        "bg-[var(--bg-card)] border border-[var(--border)] wood-texture-card",
+        "transition-all duration-[var(--duration-normal)] hover:border-[var(--border-strong)]",
+        "hover:shadow-[var(--shadow-lg)] hover:-translate-y-1",
+        "animate-card-enter",
         className,
       )}
     >

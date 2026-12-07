@@ -37,6 +37,7 @@ export const TabsTrigger = React.forwardRef<
       "disabled:pointer-events-none disabled:opacity-40",
       "data-[state=active]:bg-[var(--bg-card)] data-[state=active]:text-[var(--text-primary)]",
       "data-[state=active]:shadow-[var(--shadow-xs)]",
+      "data-[state=active]:animate-fade-in",
       className,
     )}
     {...props}

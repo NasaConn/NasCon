@@ -62,7 +62,7 @@ export function IntroSection() {
             return (
               <div
                 key={pillar.title}
-                className="flex flex-col gap-4 rounded-[var(--radius-2xl)] border border-[var(--border)] bg-[var(--bg-card)] p-6"
+                className="flex flex-col gap-4 rounded-[var(--radius-2xl)] border border-[var(--border)] bg-[var(--bg-card)] p-6 wood-texture-card card-hover"
               >
                 <div
                   className={`flex h-11 w-11 items-center justify-center rounded-[var(--radius-xl)] ${pillar.bg}`}

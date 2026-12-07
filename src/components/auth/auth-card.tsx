@@ -11,7 +11,7 @@ export function AuthCard({
   return (
     <div
       className={cn(
-        "rounded-[var(--radius-2xl)] border border-[var(--border)] bg-[var(--bg-elevated)] p-7 shadow-[var(--shadow-lg)]",
+        "rounded-[var(--radius-2xl)] border border-[var(--border)] bg-[var(--bg-elevated)] p-7 shadow-[var(--shadow-lg)] wood-texture-card",
         className,
       )}
     >

@@ -38,7 +38,7 @@ export const DropdownContent = React.forwardRef<
         "z-50 min-w-[10rem] overflow-hidden p-1.5",
         "rounded-[var(--radius-xl)] border border-[var(--border)]",
         "bg-[var(--bg-elevated)] shadow-[var(--shadow-lg)]",
-        "data-[state=open]:animate-scale-in",
+        "data-[state=open]:animate-dropdown-in",
         className,
       )}
       {...props}
@@ -182,7 +182,7 @@ export const DropdownSubContent = React.forwardRef<
       "z-50 min-w-[8rem] overflow-hidden p-1.5",
       "rounded-[var(--radius-xl)] border border-[var(--border)]",
       "bg-[var(--bg-elevated)] shadow-[var(--shadow-lg)]",
-      "data-[state=open]:animate-scale-in",
+      "data-[state=open]:animate-dropdown-in",
       className,
     )}
     {...props}

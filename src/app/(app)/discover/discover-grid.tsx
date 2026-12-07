@@ -54,12 +54,13 @@ export function DiscoverGrid({ profiles, likedIds, onLike, loading }: Props) {
       role="feed"
       aria-label="Discover profiles"
     >
-      {profiles.map((profile) => (
+      {profiles.map((profile, index) => (
         <Link
           key={profile.id}
           href={`/profile/${profile.id}`}
           className="focus-visible:outline-2 focus-visible:outline-[var(--border-focus)] focus-visible:rounded-[var(--radius-2xl)]"
           aria-label={`View ${profile.displayName}'s profile`}
+          style={{ "--card-index": index } as React.CSSProperties}
         >
           <ProfileCard
             profile={{

@@ -3,24 +3,15 @@
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
-import { siteConfig } from "@/lib/config";
 
 const FAQS = [
   {
     q: "Who can join NasCon?",
-    a: `NasCon is open to adults aged 18 and above who are currently enrolled at a participating tertiary institution in Nasarawa State. The first institution is ${siteConfig.defaultInstitution.name} (${siteConfig.defaultInstitution.shortName}) in ${siteConfig.defaultInstitution.city}. Additional institutions will be added over time.`,
+    a: "NasCon is open to adults aged 18 and above who are currently enrolled at a participating tertiary institution in Nasarawa State. All six institutions — IMAP, FULAFIA, NSUK, COA Lafia, COHST Lafia, and CONS Lafia — are live right now.",
   },
   {
     q: "Is NasCon free to use?",
-    a: "Creating an account and completing your profile is free. Core features — browsing profiles, liking people, matching, and messaging — are available at no cost. We may introduce optional premium features in the future, but the core platform will remain accessible.",
-  },
-  {
-    q: "What is the face verification check and why is it required?",
-    a: "The face liveness check confirms that you are a real, live person — not a photo, video, or automated account. It is required for every member before their profile becomes visible to others. No government ID is needed. No biometric data is stored on our servers.",
-  },
-  {
-    q: "Can other users see my face verification status?",
-    a: "Other users see only a small verified badge on your profile. They cannot access any details about your verification, including when it was done or how it was completed.",
+    a: "Yes. Creating an account and completing your profile is free. Core features — browsing profiles, liking people, matching, and messaging — are available at no cost. We may introduce optional premium features in the future, but the core platform will remain accessible.",
   },
   {
     q: "What information is visible on my profile?",
@@ -31,12 +22,16 @@ const FAQS = [
     a: "No. Direct messages are only possible between two users who have mutually liked each other. If only one person has liked the other, no messaging is possible. You can also block any user at any time.",
   },
   {
+    q: "I can't see anyone in Discover. What should I check?",
+    a: "Go to Settings → Privacy and make sure 'Appear in discovery' is turned on. Also check your 'I want to meet' preference in Settings — it controls which genders appear in your feed. You can also expand to 'All Nasarawa' in the Discover filters to see students from all institutions.",
+  },
+  {
     q: "What happens when I report a user?",
     a: "Every report is reviewed by the NasCon moderation team. Depending on the nature of the report, actions can range from a warning to a permanent ban. You will not be identified as the reporter to the user being reported.",
   },
   {
     q: "How do I delete my account?",
-    a: "You can delete your account at any time from your account settings. When you do, your profile, photos, matches, and messages are permanently and irreversibly removed from the platform. This complies with your rights under the Nigeria Data Protection Regulation (NDPR).",
+    a: "You can delete your account at any time from Settings → Delete account. When you do, your profile, photos, matches, and messages are permanently and irreversibly removed from the platform. This complies with your rights under the Nigeria Data Protection Regulation (NDPR).",
   },
 ] as const;
 
@@ -74,7 +69,7 @@ function FAQItem({ question, answer, index }: { question: string; answer: string
           open ? "max-h-96 pb-5 opacity-100" : "max-h-0 opacity-0",
         )}
       >
-        <p className="text-sm leading-relaxed text-[var(--text-muted)]">{answer}</p>
+        <p className="text-sm leading-relaxed text-[var(--color-ivory-300)]">{answer}</p>
       </div>
     </div>
   );
@@ -88,32 +83,32 @@ export function FAQSection() {
       aria-labelledby="faq-heading"
     >
       <div className="mx-auto max-w-3xl">
-        {/* Header */}
         <div className="mb-12 text-center">
           <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-[var(--brand)]">
             Frequently asked questions
           </p>
           <h2
             id="faq-heading"
-            className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
+            className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl display-heading"
           >
             Questions &amp; answers
           </h2>
-          <p className="mt-4 text-base text-[var(--text-muted)]">
+          <p className="mt-4 text-base text-[var(--color-ivory-300)]">
             Can&apos;t find what you&apos;re looking for?{" "}
             <a
-              href={`mailto:${siteConfig.supportEmail}`}
+              href="https://wa.me/2349118031298"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-[var(--brand)] hover:underline"
             >
-              Email us
+              Message us on WhatsApp
             </a>
             .
           </p>
         </div>
 
-        {/* Accordion */}
         <div
-          className="rounded-[var(--radius-2xl)] border border-[var(--border)] bg-[var(--bg-card)] px-6"
+          className="rounded-[var(--radius-2xl)] border border-[var(--border)] bg-[var(--bg-card)] px-6 wood-texture-card"
           role="list"
         >
           {FAQS.map((faq, i) => (

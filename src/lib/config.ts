@@ -10,10 +10,13 @@ export const siteConfig = {
   description:
     "The campus social connection platform for students at tertiary institutions in Nasarawa State, Nigeria.",
   url: process.env["NEXT_PUBLIC_APP_URL"] ?? "http://localhost:3000",
-  supportEmail: "support@nascon.app",
+  supportEmail: "ericonoja0@gmail.com",
+  whatsapp: "+2349118031298",
   socials: {
     twitter: "https://twitter.com/nasconapp",
     instagram: "https://instagram.com/nasconapp",
+    whatsapp: "https://wa.me/2349118031298",
+    email: "mailto:ericonoja0@gmail.com",
   },
   /** First launch institution */
   defaultInstitution: {

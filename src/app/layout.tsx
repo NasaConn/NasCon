@@ -1,20 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
+import { Inter, Geist_Mono, Playfair_Display } from "next/font/google";
 import { Toaster } from "sonner";
 import { siteConfig } from "@/lib/config";
 import "./globals.css";
 
 // ─── Fonts ────────────────────────────────────────────────────────────────────
 
-/**
- * Inter is the primary typeface — excellent legibility, wide character set,
- * and professional feel appropriate for a social platform.
- */
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500", "600", "700"],
+});
+
+/** Display font — used for hero headings and the brand wordmark */
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 const geistMono = Geist_Mono({
@@ -72,7 +77,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#121215",
+  themeColor: "#180d05",
   width: "device-width",
   initialScale: 1,
 };
@@ -86,7 +91,7 @@ export default function RootLayout({
     <html
       lang="en"
       /* Force dark — NasCon is a dark-first product */
-      className={`${inter.variable} ${geistMono.variable} dark`}
+      className={`${inter.variable} ${playfair.variable} ${geistMono.variable} dark`}
     >
       <body>
         {children}
@@ -95,9 +100,9 @@ export default function RootLayout({
           theme="dark"
           toastOptions={{
             style: {
-              background: "var(--color-graphite-700)",
+              background: "var(--color-walnut-800)",
               border: "1px solid var(--color-border-default)",
-              color: "var(--color-ink-100)",
+              color: "var(--color-ivory-100)",
               borderRadius: "var(--radius-lg)",
               fontSize: "0.875rem",
             },

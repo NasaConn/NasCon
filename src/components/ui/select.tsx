@@ -55,7 +55,7 @@ export const SelectContent = React.forwardRef<
         "relative z-50 min-w-[8rem] overflow-hidden",
         "rounded-[var(--radius-xl)] border border-[var(--border)]",
         "bg-[var(--bg-elevated)] shadow-[var(--shadow-lg)]",
-        "data-[state=open]:animate-scale-in data-[state=closed]:animate-scale-out",
+        "data-[state=open]:animate-dropdown-in",
         position === "popper" &&
           "data-[side=bottom]:translate-y-1 data-[side=top]:-translate-y-1",
         className,

@@ -148,7 +148,7 @@ export function ConversationView({
   const showIcebreakers = messages.length === 0 && matchIsActive && !icebreakerUsed;
 
   return (
-    <div className="flex h-[calc(100svh-3.5rem)] flex-col bg-[var(--bg-page)]">
+    <div className="flex h-[calc(100svh-3.5rem)] flex-col bg-[var(--bg-page)] wood-texture-bg">
       {/* ── Header ──────────────────────────────────────────────────── */}
       <div className="flex h-14 items-center gap-3 border-b border-[var(--border)] bg-[var(--bg-elevated)]/80 backdrop-blur-sm px-4 shrink-0">
         <Link
@@ -308,8 +308,8 @@ function MessageBubble({
                 msg.status === "failed"
                   ? "bg-[var(--color-error-muted)] border border-[rgba(248,113,113,0.3)] text-[var(--color-error)]"
                   : msg.status === "sending"
-                    ? "bg-[var(--brand)]/70 text-white"
-                    : "bg-[var(--brand)] text-white",
+                    ? "bg-[var(--brand)]/70 text-[var(--color-ivory-100)]"
+                    : "bg-[var(--brand)] text-[var(--color-ivory-100)] shadow-[var(--shadow-sm)]",
               )
             : "rounded-bl-[var(--radius-sm)] bg-[var(--bg-elevated)] border border-[var(--border)] text-[var(--text-primary)]",
         )}

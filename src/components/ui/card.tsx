@@ -8,10 +8,10 @@ const variants = {
     "bg-[var(--bg-elevated)] border border-[var(--border)] rounded-[var(--radius-2xl)] " +
     "shadow-[var(--shadow-md)]",
   interactive:
-    "bg-[var(--bg-card)] border border-[var(--border)] rounded-[var(--radius-2xl)] " +
-    "cursor-pointer transition-all duration-200 " +
+    "bg-[var(--bg-card)] border border-[var(--border)] rounded-[var(--radius-2xl)] wood-texture-card " +
+    "cursor-pointer transition-all duration-[var(--duration-normal)] ease-[var(--ease-organic)] " +
     "hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-lg)] " +
-    "hover:-translate-y-0.5 active:translate-y-0 active:shadow-[var(--shadow-sm)]",
+    "hover:-translate-y-1 active:translate-y-0 active:shadow-[var(--shadow-sm)]",
   ghost:
     "rounded-[var(--radius-2xl)] bg-transparent",
 } as const;

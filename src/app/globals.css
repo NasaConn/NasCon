@@ -1,95 +1,82 @@
 @import "tailwindcss";
 
 /* ═══════════════════════════════════════════════════════════════════════════════
-   NasCon Design System — globals.css
-   Dark-first. Premium. Campus matchmaking product.
+   NasCon Visual Identity — Dark Walnut / End-Grain Redesign
+   Inspired by the cross-section of a freshly cut tree trunk.
+   Sophisticated, organic, premium. NOT rustic.
    ═══════════════════════════════════════════════════════════════════════════════ */
 
 /* ─── Design Tokens ─────────────────────────────────────────────────────────── */
 @theme {
-  /* ── Colour: Coral / Rose primary ───────────────────────────────────────── */
-  --color-coral-50:  #fff4f2;
-  --color-coral-100: #ffe8e3;
-  --color-coral-200: #ffd0c7;
-  --color-coral-300: #ffac9b;
-  --color-coral-400: #ff7d64;
-  --color-coral-500: #ff5a3c;   /* primary CTA */
-  --color-coral-600: #ed3a1f;
-  --color-coral-700: #c82d15;
-  --color-coral-800: #a52815;
-  --color-coral-900: #882619;
-  --color-coral-950: #4a0f08;
 
-  /* ── Colour: Violet secondary ───────────────────────────────────────────── */
-  --color-violet-50:  #f5f3ff;
-  --color-violet-100: #ede9fe;
-  --color-violet-200: #ddd6fe;
-  --color-violet-300: #c4b5fd;
-  --color-violet-400: #a78bfa;
-  --color-violet-500: #8b5cf6;   /* secondary accent */
-  --color-violet-600: #7c3aed;
-  --color-violet-700: #6d28d9;
-  --color-violet-800: #5b21b6;
-  --color-violet-900: #4c1d95;
-  --color-violet-950: #2e1065;
+  /* ── Walnut palette (replaces graphite) ─────────────────────────────────── */
+  /* Deep espresso through rich walnut brown */
+  --color-walnut-50:   #fdf6ee;
+  --color-walnut-100:  #f5e6d0;
+  --color-walnut-200:  #e9ccaa;
+  --color-walnut-300:  #d9a87a;
+  --color-walnut-400:  #c47f4a;
+  --color-walnut-500:  #a8622f;   /* caramel accent */
+  --color-walnut-600:  #8b4a1f;
+  --color-walnut-700:  #6e3615;   /* rich walnut */
+  --color-walnut-800:  #3d1e0c;   /* dark chocolate surface */
+  --color-walnut-850:  #261309;   /* deep card bg */
+  --color-walnut-900:  #180d05;   /* page background */
+  --color-walnut-950:  #0c0603;   /* near-black espresso */
 
-  /* ── Colour: Graphite surface scale (dark-first) ────────────────────────── */
-  --color-graphite-50:  #f4f4f5;
-  --color-graphite-100: #e4e4e7;
-  --color-graphite-200: #d4d4d8;
-  --color-graphite-300: #a1a1aa;
-  --color-graphite-400: #71717a;
-  --color-graphite-500: #52525b;
-  --color-graphite-600: #3f3f46;
-  --color-graphite-700: #2d2d33;   /* card surface */
-  --color-graphite-800: #1f1f24;   /* elevated bg */
-  --color-graphite-850: #18181c;   /* page bg */
-  --color-graphite-900: #121215;   /* deepest bg */
-  --color-graphite-950: #0a0a0d;   /* true black */
+  /* ── Bronze / amber accents ─────────────────────────────────────────────── */
+  --color-caramel-400: #e8a04a;
+  --color-caramel-500: #c47f2e;   /* primary CTA */
+  --color-caramel-600: #a56520;
+  --color-bronze-400:  #c49a5a;
+  --color-bronze-500:  #a07840;   /* secondary accent */
+  --color-amber-400:   #d4a84b;   /* highlight */
+  --color-amber-500:   #b88930;
 
-  /* ── Colour: Warm white type scale ──────────────────────────────────────── */
-  --color-ink-0:   #ffffff;
-  --color-ink-100: #f2f0ee;   /* primary text */
-  --color-ink-200: #d8d4cf;   /* secondary text */
-  --color-ink-300: #a8a29e;   /* muted text */
-  --color-ink-400: #78716c;   /* disabled text */
-  --color-ink-500: #57534e;   /* placeholder */
+  /* ── Warm ivory type scale ───────────────────────────────────────────────── */
+  --color-ivory-0:   #ffffff;
+  --color-ivory-100: #f5f0e8;   /* primary text — warm ivory */
+  --color-ivory-200: #ddd5c4;   /* secondary text — soft cream */
+  --color-ivory-300: #b8a992;   /* muted text */
+  --color-ivory-400: #8c7a65;   /* disabled */
+  --color-ivory-500: #5e4f3e;   /* placeholder */
 
-  /* ── Colour: Semantic ────────────────────────────────────────────────────── */
-  --color-success:      #4ade80;
-  --color-success-muted: #14532d;
-  --color-warning:      #fbbf24;
-  --color-warning-muted: #451a03;
-  --color-error:        #f87171;
-  --color-error-muted:  #450a0a;
-  --color-info:         #60a5fa;
-  --color-info-muted:   #1e3a5f;
+  /* ── Semantic ────────────────────────────────────────────────────────────── */
+  --color-success:       #4ade80;
+  --color-success-muted: #052e16;
+  --color-warning:       #fbbf24;
+  --color-warning-muted: #2d1a01;
+  --color-error:         #f87171;
+  --color-error-muted:   #2d0505;
+  --color-info:          #60a5fa;
+  --color-info-muted:    #0a1f3d;
 
-  /* ── Colour: Border scale ────────────────────────────────────────────────── */
-  --color-border-subtle:  rgba(255,255,255,0.06);
-  --color-border-default: rgba(255,255,255,0.10);
-  --color-border-strong:  rgba(255,255,255,0.18);
+  /* ── Border scale (warm brown) ───────────────────────────────────────────── */
+  --color-border-subtle:  rgba(196,127,42,0.08);
+  --color-border-default: rgba(196,127,42,0.16);
+  --color-border-strong:  rgba(196,127,42,0.28);
 
   /* ── Typography ─────────────────────────────────────────────────────────── */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "Cascadia Code", monospace;
+  --font-sans:    var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-mono:    var(--font-geist-mono), ui-monospace, monospace;
 
   /* ── Type scale ─────────────────────────────────────────────────────────── */
-  --text-xs:   0.75rem;    /* 12px */
-  --text-sm:   0.875rem;   /* 14px */
-  --text-base: 1rem;       /* 16px */
-  --text-lg:   1.125rem;   /* 18px */
-  --text-xl:   1.25rem;    /* 20px */
-  --text-2xl:  1.5rem;     /* 24px */
-  --text-3xl:  1.875rem;   /* 30px */
-  --text-4xl:  2.25rem;    /* 36px */
-  --text-5xl:  3rem;       /* 48px */
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  1.875rem;
+  --text-4xl:  2.25rem;
+  --text-5xl:  3rem;
 
   /* ── Line heights ───────────────────────────────────────────────────────── */
-  --leading-tight:  1.25;
-  --leading-snug:   1.375;
-  --leading-normal: 1.5;
-  --leading-relaxed:1.625;
+  --leading-tight:   1.25;
+  --leading-snug:    1.375;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.625;
 
   /* ── Font weights ───────────────────────────────────────────────────────── */
   --font-normal:   400;
@@ -98,44 +85,49 @@
   --font-bold:     700;
 
   /* ── Letter spacing ─────────────────────────────────────────────────────── */
-  --tracking-tight:  -0.025em;
-  --tracking-normal:  0em;
-  --tracking-wide:    0.025em;
-  --tracking-widest:  0.08em;
+  --tracking-tight:   -0.025em;
+  --tracking-normal:   0em;
+  --tracking-wide:     0.025em;
+  --tracking-widest:   0.08em;
 
-  /* ── Spacing scale (extends Tailwind) ───────────────────────────────────── */
+  /* ── Spacing ─────────────────────────────────────────────────────────────── */
   --spacing-18: 4.5rem;
   --spacing-22: 5.5rem;
   --spacing-30: 7.5rem;
 
-  /* ── Border radius ──────────────────────────────────────────────────────── */
-  --radius-xs:   0.25rem;    /* 4px  */
-  --radius-sm:   0.375rem;   /* 6px  */
-  --radius-md:   0.5rem;     /* 8px  */
-  --radius-lg:   0.75rem;    /* 12px */
-  --radius-xl:   1rem;       /* 16px */
-  --radius-2xl:  1.5rem;     /* 24px */
-  --radius-3xl:  2rem;       /* 32px */
+  /* ── Border radius — slightly more organic than before ──────────────────── */
+  --radius-xs:   0.3rem;
+  --radius-sm:   0.45rem;
+  --radius-md:   0.6rem;
+  --radius-lg:   0.9rem;
+  --radius-xl:   1.2rem;
+  --radius-2xl:  1.75rem;
+  --radius-3xl:  2.5rem;
   --radius-full: 9999px;
 
-  /* ── Shadows ────────────────────────────────────────────────────────────── */
-  --shadow-xs:  0 1px 2px 0 rgba(0,0,0,0.4);
-  --shadow-sm:  0 2px 4px 0 rgba(0,0,0,0.5), 0 1px 2px -1px rgba(0,0,0,0.4);
-  --shadow-md:  0 4px 12px -2px rgba(0,0,0,0.6), 0 2px 4px -2px rgba(0,0,0,0.4);
-  --shadow-lg:  0 8px 24px -4px rgba(0,0,0,0.7), 0 4px 8px -4px rgba(0,0,0,0.5);
-  --shadow-xl:  0 16px 40px -8px rgba(0,0,0,0.8), 0 8px 16px -8px rgba(0,0,0,0.5);
-  --shadow-glow-coral:  0 0 20px rgba(255,90,60,0.25);
-  --shadow-glow-violet: 0 0 20px rgba(139,92,246,0.25);
+  /* ── Shadows — warm-tinted for the walnut palette ───────────────────────── */
+  --shadow-xs:  0 1px 2px 0 rgba(12,6,3,0.5);
+  --shadow-sm:  0 2px 6px 0 rgba(12,6,3,0.6), 0 1px 2px -1px rgba(12,6,3,0.4);
+  --shadow-md:  0 4px 14px -2px rgba(12,6,3,0.7), 0 2px 4px -2px rgba(12,6,3,0.5);
+  --shadow-lg:  0 8px 28px -4px rgba(12,6,3,0.8), 0 4px 8px -4px rgba(12,6,3,0.6);
+  --shadow-xl:  0 16px 48px -8px rgba(12,6,3,0.9), 0 8px 16px -8px rgba(12,6,3,0.6);
+  --shadow-glow-caramel: 0 0 24px rgba(196,127,42,0.30);
+  --shadow-glow-amber:   0 0 20px rgba(212,168,75,0.25);
+  --shadow-ring-caramel: 0 0 0 2px rgba(196,127,42,0.4);
 
   /* ── Transitions ────────────────────────────────────────────────────────── */
-  --duration-fast:   100ms;
-  --duration-normal: 150ms;
-  --duration-slow:   250ms;
-  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-instant: 80ms;
+  --duration-fast:    140ms;
+  --duration-normal:  220ms;
+  --duration-slow:    360ms;
+  --duration-enter:   300ms;
+  --duration-exit:    200ms;
+  --ease-out:         cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:      cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-spring:      cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-organic:     cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
-  /* ── Z-index scale ──────────────────────────────────────────────────────── */
+  /* ── Z-index ─────────────────────────────────────────────────────────────── */
   --z-base:    0;
   --z-raised:  10;
   --z-overlay: 20;
@@ -144,42 +136,63 @@
   --z-tooltip: 50;
 }
 
-/* ─── Semantic CSS variables (consumed by components) ───────────────────────── */
+/* ─── Semantic CSS variables ─────────────────────────────────────────────────── */
 :root {
   color-scheme: dark;
 
   /* Surfaces */
-  --bg-page:      var(--color-graphite-900);
-  --bg-elevated:  var(--color-graphite-800);
-  --bg-card:      var(--color-graphite-700);
-  --bg-input:     var(--color-graphite-800);
-  --bg-overlay:   rgba(10, 10, 13, 0.85);
+  --bg-page:     var(--color-walnut-900);
+  --bg-elevated: var(--color-walnut-850);
+  --bg-card:     var(--color-walnut-800);
+  --bg-input:    var(--color-walnut-850);
+  --bg-overlay:  rgba(12, 6, 3, 0.88);
 
   /* Text */
-  --text-primary:   var(--color-ink-100);
-  --text-secondary: var(--color-ink-200);
-  --text-muted:     var(--color-ink-300);
-  --text-disabled:  var(--color-ink-400);
-  --text-placeholder: var(--color-ink-500);
+  --text-primary:     var(--color-ivory-100);
+  --text-secondary:   var(--color-ivory-200);
+  --text-muted:       var(--color-ivory-300);
+  --text-disabled:    var(--color-ivory-400);
+  --text-placeholder: var(--color-ivory-500);
 
-  /* Brand */
-  --brand:         var(--color-coral-500);
-  --brand-hover:   var(--color-coral-400);
-  --brand-active:  var(--color-coral-600);
-  --brand-muted:   rgba(255,90,60,0.12);
-  --brand-text:    var(--color-ink-0);
+  /* Brand — warm caramel */
+  --brand:        var(--color-caramel-500);
+  --brand-hover:  var(--color-caramel-400);
+  --brand-active: var(--color-caramel-600);
+  --brand-muted:  rgba(196,127,42,0.12);
+  --brand-text:   var(--color-ivory-0);
 
-  /* Accent */
-  --accent:        var(--color-violet-500);
-  --accent-hover:  var(--color-violet-400);
-  --accent-muted:  rgba(139,92,246,0.12);
+  /* Accent — muted bronze */
+  --accent:       var(--color-bronze-500);
+  --accent-hover: var(--color-bronze-400);
+  --accent-muted: rgba(160,120,64,0.12);
 
-  /* Borders */
+  /* Borders — warm brown tinted */
   --border:        var(--color-border-default);
   --border-subtle: var(--color-border-subtle);
   --border-strong: var(--color-border-strong);
-  --border-brand:  rgba(255,90,60,0.4);
-  --border-focus:  var(--color-coral-500);
+  --border-brand:  rgba(196,127,42,0.45);
+  --border-focus:  var(--color-caramel-500);
+
+  /* ── Legacy aliases so existing components keep working ─────────────────── */
+  /* These map old coral/violet refs to new caramel/bronze */
+  --color-coral-500:  var(--color-caramel-500);
+  --color-coral-400:  var(--color-caramel-400);
+  --color-coral-600:  var(--color-caramel-600);
+  --color-violet-500: var(--color-bronze-500);
+  --color-violet-400: var(--color-bronze-400);
+  --color-graphite-900: var(--color-walnut-900);
+  --color-graphite-850: var(--color-walnut-850);
+  --color-graphite-800: var(--color-walnut-800);
+  --color-graphite-700: var(--color-walnut-800);
+  --color-graphite-600: var(--color-walnut-700);
+  --color-graphite-500: var(--color-walnut-700);
+  --color-ink-100: var(--color-ivory-100);
+  --color-ink-200: var(--color-ivory-200);
+  --color-ink-300: var(--color-ivory-300);
+  --color-ink-400: var(--color-ivory-400);
+  --color-ink-500: var(--color-ivory-500);
+  --color-ink-0:   var(--color-ivory-0);
+  --color-border-default: var(--color-border-default);
 }
 
 /* ─── Base resets ───────────────────────────────────────────────────────────── */
@@ -209,12 +222,66 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* ─── Typography defaults ───────────────────────────────────────────────────── */
+/* ─── Wood end-grain texture system ─────────────────────────────────────────── */
+/*
+ * Concentric growth-ring patterns rendered as CSS/SVG.
+ * Applied selectively — heavy texture only on decorative elements.
+ * Cards and inputs use a very subtle version.
+ */
+
+/* SVG ring pattern — inline as a data URI background */
+.wood-texture-bg {
+  background-image:
+    /* Growth rings — multiple radial gradients at offset centres */
+    radial-gradient(ellipse 120% 100% at 48% 52%, transparent 30%, rgba(100,55,20,0.06) 31%, transparent 32%),
+    radial-gradient(ellipse 100% 90% at 52% 48%, transparent 42%, rgba(80,40,15,0.07) 43%, transparent 44%),
+    radial-gradient(ellipse 140% 110% at 46% 54%, transparent 55%, rgba(90,48,18,0.05) 56%, transparent 57%),
+    radial-gradient(ellipse 90% 80% at 54% 46%, transparent 65%, rgba(70,35,12,0.08) 66%, transparent 67%),
+    radial-gradient(ellipse 160% 130% at 50% 50%, transparent 73%, rgba(85,45,16,0.04) 74%, transparent 75%),
+    radial-gradient(ellipse 110% 100% at 49% 51%, transparent 82%, rgba(95,50,18,0.06) 83%, transparent 84%);
+}
+
+/* Subtle card-level texture — almost invisible, just adds depth */
+.wood-texture-card {
+  background-image:
+    radial-gradient(ellipse 130% 110% at 47% 53%, transparent 38%, rgba(130,70,25,0.04) 39%, transparent 40%),
+    radial-gradient(ellipse 100% 90% at 53% 47%, transparent 55%, rgba(110,58,20,0.03) 56%, transparent 57%),
+    radial-gradient(ellipse 150% 120% at 51% 49%, transparent 70%, rgba(100,52,18,0.04) 71%, transparent 72%);
+}
+
+/* Page-level background texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(ellipse 200% 180% at 42% 58%, transparent 25%, rgba(120,65,22,0.025) 26%, transparent 27%),
+    radial-gradient(ellipse 180% 160% at 58% 42%, transparent 40%, rgba(100,52,18,0.020) 41%, transparent 42%),
+    radial-gradient(ellipse 220% 200% at 50% 50%, transparent 55%, rgba(110,58,20,0.015) 56%, transparent 57%),
+    radial-gradient(ellipse 160% 150% at 45% 55%, transparent 68%, rgba(95,50,17,0.025) 69%, transparent 70%),
+    radial-gradient(ellipse 190% 170% at 55% 45%, transparent 78%, rgba(105,55,19,0.018) 79%, transparent 80%);
+}
+
+/* Ensure all page content sits above the texture layer */
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Typography ─────────────────────────────────────────────────────────────── */
 h1, h2, h3, h4, h5, h6 {
   font-weight: var(--font-semibold);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
   color: var(--text-primary);
+}
+
+/* Premium headings use the display font */
+.display-heading {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
 }
 
 p {
@@ -232,41 +299,32 @@ a:hover { color: var(--brand-hover); }
 strong { font-weight: var(--font-semibold); color: var(--text-primary); }
 small  { font-size: var(--text-sm); color: var(--text-muted); }
 
-/* ─── Focus states (accessible, branded) ───────────────────────────────────── */
+/* ─── Focus states ───────────────────────────────────────────────────────────── */
 :focus-visible {
   outline: 2px solid var(--border-focus);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
+:focus:not(:focus-visible) { outline: none; }
 
-/* Remove focus ring for mouse users */
-:focus:not(:focus-visible) {
-  outline: none;
-}
-
-/* ─── Scrollbar ─────────────────────────────────────────────────────────────── */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+/* ─── Scrollbar — warm tinted ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-graphite-600);
+  background: var(--color-walnut-700);
   border-radius: var(--radius-full);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-graphite-500);
+  background: var(--color-walnut-600);
 }
 
 /* ─── Selection ─────────────────────────────────────────────────────────────── */
 ::selection {
-  background: rgba(255,90,60,0.25);
-  color: var(--color-ink-0);
+  background: rgba(196,127,42,0.28);
+  color: var(--color-ivory-0);
 }
 
-/* ─── Utility: visually hidden (accessible) ─────────────────────────────────── */
+/* ─── Utility: visually hidden ───────────────────────────────────────────────── */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -279,40 +337,86 @@ small  { font-size: var(--text-sm); color: var(--text-muted); }
   border: 0;
 }
 
-/* ─── Animation keyframes ───────────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════════════════════════════
+   MOTION SYSTEM
+   Fluid, deliberate, premium. All transitions respect prefers-reduced-motion.
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Keyframes ──────────────────────────────────────────────────────────────── */
+
 @keyframes fade-in {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
 
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fade-down {
-  from { opacity: 0; transform: translateY(-8px); }
+  from { opacity: 0; transform: translateY(-10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes fade-left {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fade-right {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
 @keyframes scale-in {
-  from { opacity: 0; transform: scale(0.95); }
+  from { opacity: 0; transform: scale(0.94); }
   to   { opacity: 1; transform: scale(1); }
 }
 
 @keyframes scale-out {
   from { opacity: 1; transform: scale(1); }
-  to   { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 0; transform: scale(0.94); }
 }
 
-@keyframes slide-in-right {
-  from { opacity: 0; transform: translateX(16px); }
-  to   { opacity: 1; transform: translateX(0); }
+/* Drawer entrance from bottom */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
+/* Modal entrance */
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Dropdown entrance */
+@keyframes dropdown-in {
+  from { opacity: 0; transform: scaleY(0.92) translateY(-4px); }
+  to   { opacity: 1; transform: scaleY(1) translateY(0); }
+}
+
+/* Notification bell pulse */
+@keyframes ring-pulse {
+  0%, 100% { transform: rotate(0deg); }
+  15%       { transform: rotate(12deg); }
+  30%       { transform: rotate(-10deg); }
+  45%       { transform: rotate(8deg); }
+  60%       { transform: rotate(-6deg); }
+  75%       { transform: rotate(4deg); }
+}
+
+/* Profile card stagger — applied via CSS custom property delay */
+@keyframes card-enter {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Skeleton shimmer */
 @keyframes shimmer {
-  0%   { background-position: -400px 0; }
-  100% { background-position: 400px 0; }
+  0%   { background-position: -600px 0; }
+  100% { background-position: 600px 0; }
 }
 
 @keyframes spin {
@@ -321,32 +425,162 @@ small  { font-size: var(--text-sm); color: var(--text-muted); }
 
 @keyframes pulse-soft {
   0%, 100% { opacity: 1; }
-  50%       { opacity: 0.5; }
+  50%       { opacity: 0.45; }
 }
 
-/* ─── Animation utility classes ─────────────────────────────────────────────── */
-.animate-fade-in        { animation: fade-in        var(--duration-slow) var(--ease-out) both; }
-.animate-fade-up        { animation: fade-up         var(--duration-slow) var(--ease-out) both; }
-.animate-fade-down      { animation: fade-down       var(--duration-slow) var(--ease-out) both; }
-.animate-scale-in       { animation: scale-in        var(--duration-normal) var(--ease-spring) both; }
-.animate-slide-in-right { animation: slide-in-right  var(--duration-slow) var(--ease-out) both; }
-.animate-spin           { animation: spin 1s linear infinite; }
-.animate-pulse-soft     { animation: pulse-soft 2s ease-in-out infinite; }
+/* Warm glow pulse — for the brand indicator dot */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(196,127,42,0); }
+  50%       { box-shadow: 0 0 0 5px rgba(196,127,42,0.15); }
+}
 
-/* Skeleton shimmer */
+/* Page transition overlay wipe */
+@keyframes page-wipe-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0% 0 0); }
+}
+
+/* ─── Animation utility classes ──────────────────────────────────────────────── */
+
+.animate-fade-in         { animation: fade-in        var(--duration-slow) var(--ease-out) both; }
+.animate-fade-up         { animation: fade-up         var(--duration-slow) var(--ease-out) both; }
+.animate-fade-down       { animation: fade-down       var(--duration-slow) var(--ease-out) both; }
+.animate-fade-left       { animation: fade-left       var(--duration-slow) var(--ease-out) both; }
+.animate-fade-right      { animation: fade-right      var(--duration-slow) var(--ease-out) both; }
+.animate-scale-in        { animation: scale-in        var(--duration-enter) var(--ease-spring) both; }
+.animate-modal-in        { animation: modal-in        var(--duration-enter) var(--ease-spring) both; }
+.animate-dropdown-in     { animation: dropdown-in     var(--duration-normal) var(--ease-organic) both;
+                           transform-origin: top center; }
+.animate-slide-up        { animation: slide-up        var(--duration-enter) var(--ease-spring) both; }
+.animate-spin            { animation: spin 1s linear infinite; }
+.animate-pulse-soft      { animation: pulse-soft 2.5s ease-in-out infinite; }
+.animate-glow-pulse      { animation: glow-pulse 2.5s ease-in-out infinite; }
+.animate-ring            { animation: ring-pulse 0.6s ease-in-out; }
+
+/* Staggered card grid entrance */
+.animate-card-enter {
+  animation: card-enter var(--duration-slow) var(--ease-organic) both;
+  animation-delay: calc(var(--card-index, 0) * 60ms);
+}
+
+/* Slide-in-right kept for backward compat */
+.animate-slide-in-right { animation: fade-left var(--duration-slow) var(--ease-out) both; }
+
+/* ─── Skeleton ───────────────────────────────────────────────────────────────── */
 .skeleton {
   background: linear-gradient(
     90deg,
-    var(--color-graphite-700) 25%,
-    var(--color-graphite-600) 50%,
-    var(--color-graphite-700) 75%
+    var(--color-walnut-800) 25%,
+    var(--color-walnut-700) 50%,
+    var(--color-walnut-800) 75%
   );
-  background-size: 400px 100%;
-  animation: shimmer 1.4s ease-in-out infinite;
+  background-size: 600px 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
   border-radius: var(--radius-md);
 }
 
-/* ─── Reduced motion ────────────────────────────────────────────────────────── */
+/* ─── Interactive micro-animations ──────────────────────────────────────────── */
+
+/* Buttons: smooth press feedback */
+button, [role="button"] {
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color     var(--duration-fast) var(--ease-out),
+    color            var(--duration-fast) var(--ease-out),
+    box-shadow       var(--duration-fast) var(--ease-out),
+    transform        var(--duration-fast) var(--ease-out),
+    opacity          var(--duration-fast) var(--ease-out);
+}
+button:active:not(:disabled), [role="button"]:active {
+  transform: scale(0.975);
+}
+
+/* Cards: lift on hover */
+.card-hover {
+  transition:
+    transform   var(--duration-normal) var(--ease-organic),
+    box-shadow  var(--duration-normal) var(--ease-organic),
+    border-color var(--duration-normal) var(--ease-organic);
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Links: smooth underline grow */
+.link-animated {
+  position: relative;
+}
+.link-animated::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--brand);
+  transition: width var(--duration-normal) var(--ease-organic);
+}
+.link-animated:hover::after { width: 100%; }
+
+/* Navigation active indicator */
+.nav-indicator {
+  transition: all var(--duration-normal) var(--ease-spring);
+}
+
+/* Input focus ring */
+input, textarea, select, [role="combobox"], [role="listbox"] {
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow   var(--duration-fast) var(--ease-out),
+    background   var(--duration-fast) var(--ease-out);
+}
+
+/* ─── Page transitions ───────────────────────────────────────────────────────── */
+/* Applied to the main content area on route changes */
+.page-enter {
+  animation: fade-up var(--duration-enter) var(--ease-organic) both;
+}
+
+/* ─── Overlay backdrop ───────────────────────────────────────────────────────── */
+.overlay-backdrop {
+  background: var(--bg-overlay);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: fade-in var(--duration-normal) var(--ease-out) both;
+}
+
+/* ─── Warm caramel glow effects ──────────────────────────────────────────────── */
+.glow-brand {
+  box-shadow: var(--shadow-glow-caramel);
+}
+.glow-amber {
+  box-shadow: var(--shadow-glow-amber);
+}
+
+/* ─── Radix UI overrides ─────────────────────────────────────────────────────── */
+[data-radix-popper-content-wrapper] {
+  z-index: var(--z-tooltip) !important;
+}
+
+/* Radix Dialog overlay */
+[data-radix-dialog-overlay] {
+  animation: fade-in var(--duration-normal) var(--ease-out) both;
+}
+
+/* Radix Dialog content */
+[data-radix-dialog-content] {
+  animation: modal-in var(--duration-enter) var(--ease-spring) both;
+}
+
+/* Radix Dropdown */
+[data-radix-dropdown-menu-content],
+[data-radix-select-content] {
+  animation: dropdown-in var(--duration-normal) var(--ease-organic) both;
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin, top center);
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -356,16 +590,16 @@ small  { font-size: var(--text-sm); color: var(--text-muted); }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
 
-/* ─── Overlay backdrop ──────────────────────────────────────────────────────── */
-.overlay-backdrop {
-  background: var(--bg-overlay);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-}
+  body::before {
+    display: none;
+  }
 
-/* ─── Radix UI overrides — ensure portalled content inherits dark theme ──────── */
-[data-radix-popper-content-wrapper] {
-  z-index: var(--z-tooltip) !important;
+  .card-hover:hover {
+    transform: none;
+  }
+
+  button:active:not(:disabled) {
+    transform: none;
+  }
 }
